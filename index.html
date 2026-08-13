@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bible Wellspring — Bible Verses & Daily Encouragement for Anxiety, Peace, Grief & More</title>
+<meta name="description" content="Share how you're feeling and receive comforting Bible verses instantly. Read the full Bible, explore topics like peace, healing, and anxiety, and get daily devotionals — free, no account required.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thebible-wellspring.netlify.app/">
+<meta property="og:title" content="The Bible Wellspring — Scripture for how you're feeling today">
+<meta property="og:description" content="Type how you feel and receive real Bible verses, a short reflection, and encouragement. Full Bible reader, topic pages, daily verses, and a 30-day devotional.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thebible-wellspring.netlify.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Bible Wellspring">
+<meta name="twitter:description" content="Type how you're feeling and receive comforting Bible verses, reflections, and daily encouragement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F1E6;
+    --cream-deep:#EFE7D5;
+    --paper:#FCF9F2;
+    --sage:#8FA681;
+    --sage-deep:#657C5A;
+    --sage-pale:#E1E9D8;
+    --ink:#33302A;
+    --ink-soft:#726C5C;
+    --gold:#C79A56;
+    --gold-pale:#EFDFB8;
+    --line:#E3D9C3;
+    --glow:radial-gradient(closest-side, rgba(199,154,86,.16), rgba(199,154,86,0) 70%);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Lora',Georgia,serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-weight:600;
+    color:var(--ink);
+    letter-spacing:.01em;
+  }
+  a{color:var(--sage-deep);}
+  button{font-family:inherit;cursor:pointer;}
+  ::selection{background:var(--sage-pale);}
+
+  /* ---------- Layout shell ---------- */
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+  header.top{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,241,230,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar{
+    max-width:880px;margin:0 auto;padding:16px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .pro-badge{
+    background:linear-gradient(90deg, var(--gold), var(--sage-deep));
+    color:var(--paper);font-size:10.5px;letter-spacing:.08em;
+    padding:3px 9px;border-radius:10px;font-family:'Lora',serif;font-weight:600;
+  }
+  .pro-toggle{
+    background:transparent;border:1px solid var(--gold);color:var(--gold);
+    padding:8px 16px;border-radius:20px;font-size:13.5px;white-space:nowrap;
+    transition:all .18s ease;
+  }
+  .pro-toggle:hover{background:var(--gold);color:var(--paper);}
+  .pro-toggle.unlocked{border-color:var(--sage);color:var(--sage-deep);}
+  .pro-toggle.unlocked:hover{background:var(--sage-pale);color:var(--sage-deep);}
+  .pro-banner{
+    background:var(--sage-deep);color:var(--paper);font-size:14px;
+    animation:fadeIn .3s ease;
+  }
+  .pro-banner-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:10px 24px;
+  }
+  .pro-banner button{
+    background:none;border:none;color:var(--paper);font-size:18px;line-height:1;opacity:.8;
+  }
+  .pro-banner button:hover{opacity:1;}
+  .pro-only{
+    display:none;
+  }
+  .pro-only.show{display:block;}
+  .pro-insight{
+    margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);
+  }
+  .pro-insight .pro-label{
+    font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);
+    margin-bottom:6px;font-weight:600;
+  }
+  .print-btn{
+    background:none;border:1px solid var(--line);color:var(--ink-soft);
+    padding:8px 16px;border-radius:20px;font-size:13.5px;margin-top:18px;
+  }
+  .print-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* Night reading mode (Pro) */
+  body.night{
+    --cream:#232722;
+    --cream-deep:#1C201B;
+    --paper:#2A2E27;
+    --ink:#EDE8DA;
+    --ink-soft:#B4AF9F;
+    --line:#3B3F35;
+    --sage-pale:#33402F;
+  }
+  .night-toggle{
+    background:none;border:1px solid var(--line);color:var(--ink-soft);
+    padding:7px 14px;border-radius:18px;font-size:13px;margin-left:8px;
+  }
+  .night-toggle:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* Pro payment modal */
+  .pro-modal-overlay{
+    position:fixed;inset:0;background:rgba(35,32,26,.55);
+    display:flex;align-items:center;justify-content:center;z-index:200;
+    padding:20px;animation:fadeIn .2s ease;
+  }
+  .pro-modal{
+    background:var(--paper);border-radius:18px;max-width:440px;width:100%;
+    padding:32px 30px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25);
+    max-height:90vh;overflow-y:auto;
+  }
+  .pro-modal-close{
+    position:absolute;top:16px;right:18px;background:none;border:none;
+    font-size:22px;color:var(--ink-soft);line-height:1;
+  }
+  .pro-modal-eyebrow{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+  .pro-modal h2{font-size:32px;margin:0 0 10px;}
+  .pro-modal-desc{color:var(--ink-soft);font-size:15px;margin:0 0 22px;}
+  .pro-modal-step{display:flex;gap:12px;margin-bottom:14px;font-size:14.5px;line-height:1.5;}
+  .pro-modal-step-num{
+    flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--sage);color:var(--paper);
+    display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;
+  }
+  .pro-modal-account{
+    background:var(--sage-pale);border-radius:10px;padding:10px 14px;font-size:14.5px;
+    margin:6px 0 16px 34px;
+  }
+  .pro-modal-code-row{display:flex;gap:8px;margin-top:18px;}
+  .pro-modal-code-row input{
+    flex:1;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
+    font-family:'Lora',serif;background:var(--cream);color:var(--ink);font-size:15px;
+  }
+  .pro-modal-error{color:#B5484D;font-size:13.5px;margin-top:8px;min-height:18px;}
+  .pro-modal-note{font-size:12.5px;color:var(--ink-soft);margin-top:16px;line-height:1.5;}
+  .pay-region-tabs{display:flex;gap:8px;margin-bottom:20px;}
+  .pay-region-tab{
+    flex:1;background:var(--cream);border:1px solid var(--line);color:var(--ink-soft);
+    padding:9px 10px;border-radius:10px;font-size:14px;transition:all .15s ease;
+  }
+  .pay-region-tab.active{background:var(--sage);color:var(--paper);border-color:var(--sage);}
+  .brand .mark{
+    width:32px;height:32px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold), var(--sage-deep) 75%);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--paper);font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;
+    flex-shrink:0;box-shadow:0 2px 8px rgba(199,154,86,.35);
+  }
+  .brand .name{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:600;letter-spacing:.01em;}
+  nav.tabs{display:flex;gap:2px;flex-wrap:wrap;}
+  nav.tabs button{
+    background:none;border:none;color:var(--ink-soft);
+    padding:8px 13px;font-size:14px;letter-spacing:.02em;
+    position:relative;transition:color .2s ease;
+  }
+  nav.tabs button::after{
+    content:"";position:absolute;left:13px;right:13px;bottom:2px;height:1px;
+    background:var(--gold);transform:scaleX(0);transform-origin:center;
+    transition:transform .25s ease;
+  }
+  nav.tabs button:hover{color:var(--ink);}
+  nav.tabs button.active{color:var(--sage-deep);font-weight:600;}
+  nav.tabs button.active::after{transform:scaleX(1);}
+  nav.tabs button:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+    outline:2px solid var(--sage-deep);outline-offset:2px;
+  }
+
+  main{max-width:880px;margin:0 auto;padding:48px 24px 100px;}
+  .view{display:none;animation:fadeIn .35s ease;}
+  .view.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion: reduce){.view{animation:none;}}
+
+  /* ---------- Home ---------- */
+  .hero{text-align:center;padding:20px 0 8px;position:relative;}
+  .hero-glow{
+    position:absolute;top:-40px;left:50%;transform:translateX(-50%);
+    width:420px;height:420px;background:var(--glow);
+    pointer-events:none;z-index:0;
+  }
+  .rays{position:relative;z-index:1;display:flex;justify-content:center;margin-bottom:18px;}
+  .rays svg{width:56px;height:56px;}
+  .rays svg line, .rays svg circle{stroke:var(--gold);}
+  @media (prefers-reduced-motion: no-preference){
+    .rays svg .ray{animation:rayPulse 4s ease-in-out infinite;}
+  }
+  @keyframes rayPulse{0%,100%{opacity:.45;}50%{opacity:1;}}
+  .hero .eyebrow{
+    position:relative;z-index:1;
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--sage-deep);margin-bottom:16px;
+  }
+  .hero h1{position:relative;z-index:1;font-size:42px;margin:0 0 16px;line-height:1.18;letter-spacing:.005em;}
+  .hero p.sub{position:relative;z-index:1;color:var(--ink-soft);font-size:17px;max-width:500px;margin:0 auto 38px;}
+  .leaf-divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:56px 0 40px;}
+  .leaf-divider .rule{height:1px;width:64px;background:var(--line);}
+  .leaf-divider svg{width:22px;height:22px;opacity:.7;}
+
+  .feel-box{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:28px;
+    box-shadow:0 6px 24px rgba(58,54,46,.05);
+  }
+  .feel-box textarea{
+    width:100%;min-height:64px;resize:vertical;
+    border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;font-family:'Lora',serif;font-size:16.5px;
+    background:var(--cream);color:var(--ink);
+  }
+  .feel-box textarea::placeholder{color:#a39c89;}
+  .feel-actions{display:flex;justify-content:flex-end;margin-top:12px;}
+  .btn{
+    background:var(--sage);color:var(--paper);border:none;
+    padding:11px 26px;border-radius:24px;font-size:15px;letter-spacing:.01em;
+    transition:all .18s ease;box-shadow:0 4px 14px rgba(111,133,99,.25);
+  }
+  .btn:hover{background:var(--sage-deep);transform:translateY(-1px);box-shadow:0 6px 18px rgba(111,133,99,.32);}
+  .btn.ghost{
+    background:transparent;color:var(--sage-deep);border:1px solid var(--sage);box-shadow:none;
+  }
+  .btn.ghost:hover{background:var(--sage-pale);transform:none;}
+
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:center;}
+  .chip{
+    background:var(--sage-pale);color:var(--sage-deep);
+    border:1px solid transparent;padding:7px 15px;border-radius:20px;font-size:14px;
+    transition:all .18s ease;
+  }
+  .chip:hover{background:var(--sage);color:var(--paper);transform:translateY(-1px);}
+
+  .response{
+    margin-top:36px;background:var(--paper);border:1px solid var(--line);
+    border-radius:18px;padding:34px 32px;position:relative;overflow:hidden;
+    box-shadow:0 10px 30px rgba(58,54,46,.05);
+    animation:fadeIn .5s ease;
+  }
+  .response::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg, var(--sage), var(--gold));
+  }
+  .response .to-you{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:6px;}
+  .response h2{margin:0 0 6px;font-size:28px;}
+  .response .encourage{font-style:italic;color:var(--ink-soft);margin:0 0 22px;font-size:17px;}
+  .verse-card{
+    border-left:3px solid var(--sage);padding:6px 0 6px 18px;margin-bottom:18px;
+    transition:border-color .2s ease;
+  }
+  .verse-card:hover{border-left-color:var(--gold);}
+  .verse-card .ref{font-size:13px;letter-spacing:.06em;color:var(--gold);text-transform:uppercase;margin-bottom:4px;}
+  .verse-card .text{font-size:17px;}
+  .reflection-block{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);}
+  .reflection-block h3{margin:0 0 8px;font-size:19px;}
+
+  /* ---------- Section headers ---------- */
+  .section-head{margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--line);}
+  .section-head .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
+  .section-head h1{font-size:34px;margin:8px 0 6px;}
+  .section-head p{color:var(--ink-soft);margin:0;font-size:16px;}
+
+  /* ---------- Bible reader ---------- */
+  .reader-controls{
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;
+  }
+  select, .goto-input{
+    font-family:'Lora',serif;font-size:15px;padding:9px 12px;
+    border:1px solid var(--line);border-radius:10px;background:var(--cream);color:var(--ink);
+  }
+  .reader-controls .grow{flex:1;min-width:160px;}
+  .chapter-nav{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px;}
+  .chapter-nav .navbtn{
+    background:var(--sage-pale);border:none;color:var(--sage-deep);
+    padding:8px 16px;border-radius:20px;font-size:14px;
+  }
+  .chapter-nav .navbtn:hover{background:var(--sage);color:var(--paper);}
+  .chapter-nav .navbtn:disabled{opacity:.4;cursor:not-allowed;}
+  .chapter-title{font-family:'Cormorant Garamond',serif;font-size:24px;}
+  .passage{
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:28px 30px;font-size:18px;min-height:120px;
+  }
+  .passage .vnum{color:var(--gold);font-size:12px;vertical-align:super;margin-right:3px;}
+  .passage p{margin:0 0 4px;}
+  .attribution{font-size:12.5px;color:var(--ink-soft);margin-top:14px;text-align:right;}
+  .api-note{
+    font-size:13.5px;color:var(--ink-soft);background:var(--sage-pale);
+    border-radius:10px;padding:10px 14px;margin-top:10px;
+  }
+  .loading{color:var(--ink-soft);font-style:italic;}
+
+  /* ---------- Topics ---------- */
+  .topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
+  .topic-tile{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:22px 16px;text-align:center;color:var(--ink);
+    transition:all .2s ease;
+  }
+  .topic-tile:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 20px rgba(58,54,46,.07);}
+  .topic-tile .t-name{font-family:'Cormorant Garamond',serif;font-size:21px;}
+  .topic-detail .verse-list .verse-card{margin-bottom:16px;}
+  .back-link{background:none;border:none;color:var(--sage-deep);font-size:14px;padding:0;margin-bottom:20px;}
+
+  /* ---------- Daily ---------- */
+  .daily-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;
+    padding:38px 34px;text-align:center;position:relative;overflow:hidden;
+    box-shadow:0 10px 30px rgba(58,54,46,.05);
+  }
+  .daily-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg, var(--gold), var(--sage));
+  }
+  .daily-card .date{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:16px;}
+  .daily-card .verse-text{font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.4;margin-bottom:10px;}
+  .daily-card .ref{color:var(--gold);font-size:14px;margin-bottom:20px;}
+  .daily-card .reflection{color:var(--ink-soft);max-width:520px;margin:0 auto 22px;}
+  .daily-actions{display:flex;gap:10px;justify-content:center;}
+  .bookmarks{margin-top:36px;}
+  .bookmarks h3{font-size:18px;}
+  .bm-item{
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:12px 16px;margin-bottom:8px;font-size:15px;
+  }
+  .bm-item button{background:none;border:none;color:var(--ink-soft);font-size:13px;}
+  .empty{color:var(--ink-soft);font-style:italic;font-size:15px;}
+
+  /* ---------- Devotional ---------- */
+  .devo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:8px;}
+  .devo-tile{
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:14px 10px;text-align:center;font-size:13.5px;color:var(--ink-soft);
+    transition:all .18s ease;
+  }
+  .devo-tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(58,54,46,.06);}
+  .devo-tile .num{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--sage-deep);}
+  .devo-tile.done{border-color:var(--sage);background:var(--sage-pale);color:var(--sage-deep);}
+  .devo-tile.today{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-pale);}
+  .devo-detail{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:36px;
+    box-shadow:0 10px 30px rgba(58,54,46,.05);
+  }
+  .devo-detail .day-label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-deep);}
+  .devo-detail h2{font-size:28px;margin:8px 0 18px;}
+  .devo-detail .verse-card{margin-bottom:20px;}
+  .devo-detail h4{font-size:15px;margin:22px 0 6px;color:var(--sage-deep);text-transform:uppercase;letter-spacing:.06em;}
+  .devo-detail .prayer{font-style:italic;}
+  .challenge{
+    margin-top:20px;background:var(--sage-pale);border-radius:12px;padding:14px 16px;font-size:15px;
+  }
+
+  footer{
+    text-align:center;color:var(--ink-soft);font-size:13px;padding:40px 24px 60px;
+  }
+
+  @media (max-width:600px){
+    .hero h1{font-size:30px;}
+    .topbar{padding:14px 16px;}
+    nav.tabs button{padding:7px 11px;font-size:13.5px;}
+    main{padding:32px 16px 80px;}
+    .response, .feel-box, .passage, .daily-card, .devo-detail{padding:20px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark">W</div>
+      <div class="name">The Bible Wellspring</div>
+      <span class="pro-badge" id="proBadge" style="display:none;">PRO</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-view="home" class="active">Home</button>
+      <button data-view="bible">Bible</button>
+      <button data-view="topics">Topics</button>
+      <button data-view="daily">Daily</button>
+      <button data-view="devotional">30-Day Devotional</button>
+    </nav>
+    <button class="pro-toggle" id="proToggle">Upgrade to Pro — $10/mo</button>
+    <button class="night-toggle pro-only" id="nightToggle">🌙 Night Mode</button>
+  </div>
+</header>
+
+<div class="pro-banner" id="proBanner" style="display:none;">
+  <div class="wrap pro-banner-inner">
+    <span>✦ Pro unlocked for this visit — Night Reading Mode, deeper reflections, and printable devotionals are on.</span>
+    <button id="proBannerClose" aria-label="Dismiss">&times;</button>
+  </div>
+</div>
+
+<div class="pro-modal-overlay" id="proModalOverlay" style="display:none;">
+  <div class="pro-modal">
+    <button class="pro-modal-close" id="proModalClose" aria-label="Close">&times;</button>
+    <div class="pro-modal-eyebrow">The Bible Wellspring — Pro</div>
+    <h2>$10 / month</h2>
+    <p class="pro-modal-desc">Unlocks Night Reading Mode, deeper Pro Insight reflections on every topic, and printable devotionals.</p>
+
+    <div class="pro-modal-step">
+      <div class="pro-modal-step-num">1</div>
+      <div>Send $10 (or the PKR equivalent) via <strong>JazzCash</strong> or <strong>EasyPaisa</strong> to the number below, with your name in the transaction note.</div>
+    </div>
+    <div class="pro-modal-account" id="payoutNumber">EasyPaisa: 03XX-XXXXXXX &nbsp;·&nbsp; JazzCash: 03XX-XXXXXXX</div>
+    <div class="pro-modal-step">
+      <div class="pro-modal-step-num">2</div>
+      <div>Send the payment screenshot on WhatsApp to <span id="whatsappNumber">03XX-XXXXXXX</span>. You'll get a monthly access code back.</div>
+    </div>
+
+    <div class="pro-modal-step">
+      <div class="pro-modal-step-num">3</div>
+      <div>Enter your code below to unlock Pro for this visit.</div>
+    </div>
+
+    <div class="pro-modal-code-row">
+      <input type="text" id="proCodeInput" placeholder="Enter access code">
+      <button class="btn" id="proCodeSubmit">Unlock</button>
+    </div>
+    <div class="pro-modal-error" id="proCodeError"></div>
+    <p class="pro-modal-note">Note: this unlocks Pro for your current visit only — there's no backend yet to remember you across visits, so treat codes as month-long access you re-enter each time you return. Reach out any time if you'd like this upgraded to remember paid users automatically.</p>
+  </div>
+</div>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div class="hero-glow"></div>
+      <div class="rays" aria-hidden="true">
+        <svg viewBox="0 0 60 60" fill="none">
+          <circle cx="30" cy="30" r="6" fill="var(--gold)" opacity="0.85"/>
+          <line class="ray" x1="30" y1="2" x2="30" y2="14" stroke-width="1.4" stroke-linecap="round"/>
+          <line class="ray" x1="30" y1="46" x2="30" y2="58" stroke-width="1.4" stroke-linecap="round" style="animation-delay:.3s"/>
+          <line class="ray" x1="2" y1="30" x2="14" y2="30" stroke-width="1.4" stroke-linecap="round" style="animation-delay:.6s"/>
+          <line class="ray" x1="46" y1="30" x2="58" y2="30" stroke-width="1.4" stroke-linecap="round" style="animation-delay:.9s"/>
+          <line class="ray" x1="10.5" y1="10.5" x2="18.5" y2="18.5" stroke-width="1.4" stroke-linecap="round" style="animation-delay:1.2s"/>
+          <line class="ray" x1="41.5" y1="41.5" x2="49.5" y2="49.5" stroke-width="1.4" stroke-linecap="round" style="animation-delay:1.5s"/>
+          <line class="ray" x1="10.5" y1="49.5" x2="18.5" y2="41.5" stroke-width="1.4" stroke-linecap="round" style="animation-delay:1.8s"/>
+          <line class="ray" x1="41.5" y1="18.5" x2="49.5" y2="10.5" stroke-width="1.4" stroke-linecap="round" style="animation-delay:2.1s"/>
+        </svg>
+      </div>
+      <div class="eyebrow">A quiet place</div>
+      <h1>How are you feeling today?</h1>
+      <p class="sub">Share what's on your heart, in your own words or a single word. This space won't rush you, sell to you, or judge you — it will simply meet you with Scripture.</p>
+    </div>
+
+    <div class="feel-box">
+      <textarea id="feelInput" placeholder="Type freely — e.g. &quot;I feel anxious and overwhelmed&quot;"></textarea>
+      <div class="feel-actions">
+        <button class="btn" id="submitFeel">Find peace for this moment</button>
+      </div>
+      <div class="chip-row" id="chipRow"></div>
+    </div>
+
+    <div class="response" id="responseBox" style="display:none;"></div>
+  </section>
+
+  <!-- ============ BIBLE READER ============ -->
+  <section class="view" id="view-bible">
+    <div class="section-head">
+      <div class="eyebrow">Scripture</div>
+      <h1>Read the Bible</h1>
+      <p>Navigate freely through all 66 books, or jump straight to a reference.</p>
+    </div>
+
+    <div class="reader-controls">
+      <select id="bookSelect"></select>
+      <select id="chapterSelect"></select>
+      <select id="translationSelect">
+        <option value="kjv">KJV</option>
+        <option value="web">WEB (public domain)</option>
+        <option value="nkjv">NKJV</option>
+        <option value="niv">NIV</option>
+        <option value="esv">ESV</option>
+        <option value="amp">Amplified</option>
+        <option value="nlt">NLT</option>
+        <option value="msg">The Message</option>
+      </select>
+      <input class="goto-input grow" id="gotoInput" placeholder="Jump to a reference, e.g. John 3:16">
+      <button class="btn ghost" id="gotoBtn">Go</button>
+    </div>
+
+    <div class="chapter-nav">
+      <button class="navbtn" id="prevChapter">&larr; Previous</button>
+      <div class="chapter-title" id="chapterTitle">Genesis 1</div>
+      <button class="navbtn" id="nextChapter">Next &rarr;</button>
+    </div>
+
+    <div class="passage" id="passage"><span class="loading">Loading passage…</span></div>
+    <div class="attribution" id="attribution"></div>
+    <div class="api-note" id="apiNote"></div>
+  </section>
+
+  <!-- ============ TOPICS ============ -->
+  <section class="view" id="view-topics">
+    <div class="section-head">
+      <div class="eyebrow">Scripture by topic</div>
+      <h1>What's on your mind?</h1>
+      <p>Ten verses and a short reflection for each theme.</p>
+    </div>
+    <div class="topic-grid" id="topicGrid"></div>
+    <div class="topic-detail" id="topicDetail" style="display:none;"></div>
+  </section>
+
+  <!-- ============ DAILY ============ -->
+  <section class="view" id="view-daily">
+    <div class="section-head">
+      <div class="eyebrow">Today</div>
+      <h1>Daily Encouragement</h1>
+      <p>A new verse each day, waiting for you.</p>
+    </div>
+    <div class="daily-card" id="dailyCard"></div>
+    <div class="bookmarks">
+      <h3>Your bookmarks</h3>
+      <div id="bookmarkList"></div>
+    </div>
+  </section>
+
+  <!-- ============ DEVOTIONAL ============ -->
+  <section class="view" id="view-devotional">
+    <div class="section-head">
+      <div class="eyebrow">A 30-day journey</div>
+      <h1>Peace in Chaos &amp; Beyond</h1>
+      <p>Thirty short days of Scripture, reflection, and prayer. Come back whenever you're ready for the next one.</p>
+    </div>
+    <div class="devo-grid" id="devoGrid"></div>
+    <div class="devo-detail" id="devoDetail"></div>
+  </section>
+
+</main>
+
+<footer>
+  The Bible Wellspring &middot; Scripture, encouragement, and daily peace &middot; Free to use, with an optional Pro upgrade to support the project
+</footer>
+
+<script>
+/* ======================================================================
+   CONFIG
+   - BIBLE_API_KEY / BIBLE_IDS: plug in a Bible API key from api.bible
+     (https://scripture.api.bible) to enable NKJV/NIV/ESV/Amplified/NLT/
+     The Message. KJV and WEB already work with no key, since they're
+     public domain.
+   - PAYOUT_NUMBER / WHATSAPP_NUMBER: replace with your real JazzCash or
+     EasyPaisa number and WhatsApp number.
+   - VALID_PRO_CODES: the access code(s) you hand out this month to
+     people who've paid. Change this monthly. Anyone with a valid code
+     unlocks Pro for that visit — there's no automatic payment
+     verification without a real backend and merchant account.
+====================================================================== */
+const CONFIG = {
+  BIBLE_API_KEY: "",           // paste your api.bible key here
+  BIBLE_IDS: {                 // api.bible "bibleId" values per translation, once you have a key
+    nkjv: "", niv: "", esv: "", amp: "", nlt: "", msg: ""
+  },
+  PAYOUT_NUMBER: "03156819066",
+  EASYPAISA_NUMBER: "03156819066",
+  JAZZCASH_NUMBER: "03379156453",
+  WHATSAPP_NUMBER: "+923156819066",
+  VALID_PRO_CODES: ["WELLSPRING-AUG26"]   // change this each month
+};
+
+
+/* ---------------------------------------------------------------------
+   BIBLE BOOKS + CHAPTER COUNTS
+--------------------------------------------------------------------- */
+const BOOKS = [
+["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],["Deuteronomy",34],
+["Joshua",24],["Judges",21],["Ruth",4],["1 Samuel",31],["2 Samuel",24],
+["1 Kings",22],["2 Kings",25],["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],
+["Nehemiah",13],["Esther",10],["Job",42],["Psalms",150],["Proverbs",31],
+["Ecclesiastes",12],["Song of Solomon",8],["Isaiah",66],["Jeremiah",52],["Lamentations",5],
+["Ezekiel",48],["Daniel",12],["Hosea",14],["Joel",3],["Amos",9],
+["Obadiah",1],["Jonah",4],["Micah",7],["Nahum",3],["Habakkuk",3],
+["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4],
+["Matthew",28],["Mark",16],["Luke",24],["John",21],["Acts",28],
+["Romans",16],["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],
+["Philippians",4],["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],
+["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],["James",5],
+["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],
+["Jude",1],["Revelation",22]
+];
+
+/* ---------------------------------------------------------------------
+   EMOTION ENGINE — preset feelings + keyword matching for free text
+--------------------------------------------------------------------- */
+const EMOTIONS = {
+  peace: {
+    label:"Peace",
+    verses:[
+      {ref:"John 14:27", text:"Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid."},
+      {ref:"Isaiah 26:3", text:"Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee."},
+      {ref:"Philippians 4:6-7", text:"Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus."},
+      {ref:"Colossians 3:15", text:"And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful."}
+    ],
+    reflection:"Peace, in Scripture, is rarely the absence of noise — it's a presence that holds steady in the middle of it. You don't have to fix everything before you're allowed to feel it.",
+    encouragement:"Whatever today held, you're invited to lay it down for a moment and just breathe."
+  },
+  anxiety: {
+    label:"Anxiety",
+    verses:[
+      {ref:"Philippians 4:6-7", text:"Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God."},
+      {ref:"1 Peter 5:7", text:"Casting all your care upon him; for he careth for you."},
+      {ref:"Matthew 6:34", text:"Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof."},
+      {ref:"Isaiah 41:10", text:"Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee."}
+    ],
+    reflection:"Anxious thoughts have a way of racing ahead of you, into tomorrows that haven't happened yet. Scripture keeps gently pulling you back to today — the one moment God actually meets you in.",
+    encouragement:"You don't have to carry tomorrow's weight today. Just this hour is enough."
+  },
+  stress: {
+    label:"Stress",
+    verses:[
+      {ref:"Matthew 11:28", text:"Come unto me, all ye that labour and are heavy laden, and I will give you rest."},
+      {ref:"Psalm 55:22", text:"Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved."},
+      {ref:"Proverbs 12:25", text:"Heaviness in the heart of man maketh it stoop: but a good word maketh it glad."},
+      {ref:"2 Corinthians 12:9", text:"My grace is sufficient for thee: for my strength is made perfect in weakness."}
+    ],
+    reflection:"You weren't built to hold everything at once. The invitation here isn't to try harder — it's to hand some of the weight to someone whose shoulders are bigger than yours.",
+    encouragement:"It's okay to set something down today. Not everything has to be carried by you alone."
+  },
+  fear: {
+    label:"Fear",
+    verses:[
+      {ref:"2 Timothy 1:7", text:"For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."},
+      {ref:"Joshua 1:9", text:"Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest."},
+      {ref:"Psalm 56:3", text:"What time I am afraid, I will trust in thee."},
+      {ref:"Isaiah 43:1", text:"Fear not: for I have redeemed thee, I have called thee by thy name; thou art mine."}
+    ],
+    reflection:"Fear tells convincing stories about what might happen. Scripture doesn't promise nothing bad will ever happen — it promises you won't face it alone.",
+    encouragement:"Courage isn't the absence of fear. It's taking the next step anyway, hand in hand with the One who goes with you."
+  },
+  grief: {
+    label:"Grief",
+    verses:[
+      {ref:"Psalm 34:18", text:"The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit."},
+      {ref:"Matthew 5:4", text:"Blessed are they that mourn: for they shall be comforted."},
+      {ref:"Revelation 21:4", text:"And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain."},
+      {ref:"Psalm 147:3", text:"He healeth the broken in heart, and bindeth up their wounds."}
+    ],
+    reflection:"Grief isn't a sign that your faith is weak — even Jesus wept. There's room here for sorrow to be fully felt, not rushed past.",
+    encouragement:"Whatever you've lost, your grief is seen. You don't have to grieve on a schedule."
+  },
+  sadness: {
+    label:"Sadness",
+    verses:[
+      {ref:"Psalm 34:18", text:"The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit."},
+      {ref:"Psalm 42:11", text:"Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him."},
+      {ref:"Psalm 30:5", text:"Weeping may endure for a night, but joy cometh in the morning."},
+      {ref:"Psalm 147:3", text:"He healeth the broken in heart, and bindeth up their wounds."}
+    ],
+    reflection:"Sadness doesn't always come with a clear reason attached, and it doesn't need one to be valid. It's alright to just feel low today, without rushing to explain or fix it.",
+    encouragement:"You don't have to perform being okay right now. This heaviness is seen, and it won't stay forever."
+  },
+  anger: {
+    label:"Anger",
+    verses:[
+      {ref:"Ephesians 4:26", text:"Be ye angry, and sin not: let not the sun go down upon your wrath."},
+      {ref:"James 1:19-20", text:"Let every man be swift to hear, slow to speak, slow to wrath: For the wrath of man worketh not the righteousness of God."},
+      {ref:"Psalm 37:8", text:"Cease from anger, and forsake wrath: fret not thyself in any wise to do evil."},
+      {ref:"Proverbs 29:11", text:"A fool uttereth all his mind: but a wise man keepeth it in till afterwards."}
+    ],
+    reflection:"Anger isn't automatically wrong — it often points to something that matters to you being wounded or ignored. The question Scripture asks is what you do with it next.",
+    encouragement:"You're allowed to feel this. Let it settle before it decides your next move."
+  },
+  hope: {
+    label:"Hope",
+    verses:[
+      {ref:"Jeremiah 29:11", text:"For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end."},
+      {ref:"Romans 15:13", text:"Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost."},
+      {ref:"Lamentations 3:22-23", text:"It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness."},
+      {ref:"Romans 8:28", text:"And we know that all things work together for good to them that love God, to them who are the called according to his purpose."}
+    ],
+    reflection:"Hope doesn't ask you to pretend things are fine. It simply says the story isn't over yet — and the One writing it hasn't left the room.",
+    encouragement:"Whatever chapter you're in, it's not the last one."
+  },
+  gratitude: {
+    label:"Gratitude",
+    verses:[
+      {ref:"1 Thessalonians 5:18", text:"In every thing give thanks: for this is the will of God in Christ Jesus concerning you."},
+      {ref:"Psalm 100:4", text:"Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name."},
+      {ref:"Psalm 103:2", text:"Bless the LORD, O my soul, and forget not all his benefits."},
+      {ref:"Colossians 3:17", text:"And whatsoever ye do in word or deed, do all in the name of the Lord Jesus, giving thanks to God and the Father by him."}
+    ],
+    reflection:"Gratitude has a quiet way of reordering a heavy heart — not by denying what's hard, but by noticing what's still good alongside it.",
+    encouragement:"Let this moment of thankfulness be enough, without needing to earn it or explain it."
+  },
+  loneliness: {
+    label:"Loneliness",
+    verses:[
+      {ref:"Deuteronomy 31:6", text:"Be strong and of a good courage, fear not... for the LORD thy God, he it is that doth go with thee; he will not fail thee, nor forsake thee."},
+      {ref:"Psalm 68:6", text:"God setteth the solitary in families."},
+      {ref:"Matthew 28:20", text:"...and, lo, I am with you alway, even unto the end of the world."},
+      {ref:"Psalm 25:16", text:"Turn thee unto me, and have mercy upon me; for I am desolate and afflicted."}
+    ],
+    reflection:"Loneliness can make you feel forgotten, even invisible. Scripture keeps insisting otherwise — that you are known, named, and never truly alone, even in an empty room.",
+    encouragement:"You are seen right now, even if it doesn't feel like it."
+  },
+  guilt: {
+    label:"Guilt",
+    verses:[
+      {ref:"1 John 1:9", text:"If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness."},
+      {ref:"Romans 8:1", text:"There is therefore now no condemnation to them which are in Christ Jesus."},
+      {ref:"Psalm 103:12", text:"As far as the east is from the west, so far hath he removed our transgressions from us."},
+      {ref:"Isaiah 1:18", text:"...though your sins be as scarlet, they shall be as white as snow..."}
+    ],
+    reflection:"Guilt has a way of replaying long after forgiveness has already been offered. Scripture doesn't minimize what happened — it insists it's actually been dealt with.",
+    encouragement:"You are not defined by your worst moment. Grace already covers it."
+  },
+  doubt: {
+    label:"Doubt",
+    verses:[
+      {ref:"Mark 9:24", text:"Lord, I believe; help thou mine unbelief."},
+      {ref:"James 1:5", text:"If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him."},
+      {ref:"Proverbs 3:5-6", text:"Trust in the LORD with all thine heart; and lean not unto thine own understanding."},
+      {ref:"Isaiah 55:8-9", text:"For my thoughts are not your thoughts, neither are your ways my ways, saith the LORD."}
+    ],
+    reflection:"Doubt isn't the opposite of faith — it's often a sign that faith is wrestling honestly with something real, rather than pretending everything is settled.",
+    encouragement:"Questions aren't a threat to your faith. Bring them honestly instead of hiding them."
+  },
+  insecurity: {
+    label:"Insecurity",
+    verses:[
+      {ref:"Psalm 139:14", text:"I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works."},
+      {ref:"Ephesians 2:10", text:"For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them."},
+      {ref:"Zephaniah 3:17", text:"The LORD thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy."},
+      {ref:"1 Peter 2:9", text:"But ye are a chosen generation, a royal priesthood, an holy nation, a peculiar people."}
+    ],
+    reflection:"Worth was never meant to be measured by performance or comparison. Scripture describes it as assigned before you did anything to earn it.",
+    encouragement:"You don't have to prove you're enough. You already are, to Him."
+  }
+};
+
+const KEYWORD_MAP = {
+  anxiety:["anxious","anxiety","worried","worry","worrying","panic","panicking","panic attack","overwhelmed","overwhelming",
+    "nervous","nervousness","racing thoughts","racing mind","on edge","uneasy","unease","restless","restlessness",
+    "jittery","tense","tension","apprehensive","overthinking","spiraling","spiral","freaking out","jumpy","shaky",
+    "can't breathe","can't relax","keyed up","butterflies","stomach in knots","can't stop thinking","nail biting"],
+  stress:["stressed","stress","stressed out","burnt out","burned out","exhausted","exhaustion","pressure","pressured",
+    "too much","can't cope","overloaded","overworked","drained","running on empty","no energy","tired","worn out",
+    "snowed under","swamped","buried","maxed out","at my limit","breaking point","can't keep up","juggling too much","overcommitted"],
+  fear:["afraid","fear","scared","terrified","frightened","dread","dreading","spooked","petrified","panicked",
+    "horror","horrified","phobia","intimidated","threatened","unsafe","scary","scares me","freaked out","paranoid","paranoia"],
+  grief:["grief","grieving","loss","lost my","died","death","dead","mourning","miss them","miss him","miss her","miss you",
+    "funeral","passed away","passing away","bereaved","bereavement","widow","widower","losing someone","lost someone","memorial"],
+  sadness:["sad","sadness","down","low","empty","numb","emotionless","bad","hurting","hurt","upset","blue","not okay","not ok",
+    "depressed","depression","unhappy","miserable","gloomy","heavy heart","heartache","heartbroken","crying","tears",
+    "want to cry","feel like crying","off","out of it","disconnected","flat","dull","weepy","melancholy","downcast","dejected","despondent"],
+  anger:["angry","anger","furious","mad","frustrated","frustration","resentful","resentment","bitter","bitterness",
+    "irritated","irritable","annoyed","annoyance","rage","raging","seething","fuming","pissed","pissed off","livid",
+    "outraged","outrage","hate","hatred","can't stand","fed up","boiling","snapped","triggered","provoked","wound up"],
+  hope:["hopeless","hope","discouraged","discouragement","give up","giving up","lost hope","no hope","pointless",
+    "what's the point","despair","despairing","defeated","disheartened","demoralized","no way out","stuck","trapped"],
+  gratitude:["grateful","thankful","gratitude","blessed","thank you god","appreciative","appreciation","counting blessings",
+    "thanksgiving","thankfulness","feeling blessed","so thankful"],
+  loneliness:["lonely","alone","loneliness","isolated","isolation","no one understands","nobody","no friends","left out",
+    "excluded","abandoned","forsaken","unseen","invisible","unwanted","rejected","no one to talk to","by myself","solitary","forgotten"],
+  peace:["peaceful","calm","peace","content","contentment","at rest","relaxed","tranquil","tranquility","serene","serenity",
+    "settled","still","quiet mind","at ease"],
+  guilt:["guilty","guilt","shame","ashamed","regret","regretful","remorse","remorseful","can't forgive myself",
+    "did something wrong","messed up","screwed up","condemned","condemnation"],
+  doubt:["doubt","doubting","confused","confusion","unsure","questioning my faith","losing my faith","don't understand",
+    "why is this happening","struggling to believe","skeptical","uncertain"],
+  insecurity:["insecure","insecurity","not good enough","worthless","worthlessness","failure","like a failure","unlovable",
+    "not enough","inadequate","comparing myself","comparison","self doubt","don't like myself","hate myself","ugly","stupid"]
+};
+
+function matchEmotion(text){
+  const lower = text.toLowerCase();
+  for(const key in EMOTIONS){
+    if(lower.includes(key)) return key;
+  }
+  for(const key in KEYWORD_MAP){
+    for(const kw of KEYWORD_MAP[key]){
+      if(lower.includes(kw)) return key;
+    }
+  }
+  return null;
+}
+
+function renderResponse(emotionKey, rawText){
+  const data = EMOTIONS[emotionKey] || {
+    label: "This moment",
+    verses:[
+      {ref:"Psalm 34:18", text:"The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit."},
+      {ref:"Matthew 11:28", text:"Come unto me, all ye that labour and are heavy laden, and I will give you rest."},
+      {ref:"Isaiah 41:10", text:"Fear thou not; for I am with thee: be not dismayed; for I am thy God."}
+    ],
+    reflection:"Whatever words you used, they were heard. Not every feeling fits neatly into a single label — and that's alright. God meets you in the specific, unlabeled shape of exactly what you're carrying.",
+    encouragement:"Thank you for putting it into words. That alone takes courage."
+  };
+  const box = document.getElementById('responseBox');
+  box.style.display = 'block';
+  box.innerHTML = `
+    <div class="to-you">For what you shared</div>
+    <h2>${data.label}</h2>
+    <p class="encourage">${data.encouragement}</p>
+    ${data.verses.map(v => `
+      <div class="verse-card">
+        <div class="ref">${v.ref}</div>
+        <div class="text">"${v.text}"</div>
+      </div>
+    `).join('')}
+    <div class="reflection-block">
+      <h3>A short reflection</h3>
+      <p>${data.reflection}</p>
+    </div>
+  `;
+  box.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+document.getElementById('submitFeel').addEventListener('click', ()=>{
+  const text = document.getElementById('feelInput').value.trim();
+  if(!text) return;
+  const match = matchEmotion(text);
+  renderResponse(match, text);
+});
+
+const chipRow = document.getElementById('chipRow');
+Object.keys(EMOTIONS).forEach(key=>{
+  const chip = document.createElement('button');
+  chip.className = 'chip';
+  chip.textContent = EMOTIONS[key].label;
+  chip.addEventListener('click', ()=>{
+    document.getElementById('feelInput').value = EMOTIONS[key].label;
+    renderResponse(key, EMOTIONS[key].label);
+  });
+  chipRow.appendChild(chip);
+});
+
+/* ---------------------------------------------------------------------
+   TOPICS
+--------------------------------------------------------------------- */
+const TOPICS = {
+  "Peace":{reflection:"Peace, in Scripture, is rarely the absence of noise — it's a presence that holds steady in the middle of it.",
+    verses:[
+      {ref:"John 14:27", text:"Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you."},
+      {ref:"Philippians 4:6-7", text:"Be careful for nothing... and the peace of God, which passeth all understanding, shall keep your hearts and minds."},
+      {ref:"Isaiah 26:3", text:"Thou wilt keep him in perfect peace, whose mind is stayed on thee."},
+      {ref:"Psalm 29:11", text:"The LORD will give strength unto his people; the LORD will bless his people with peace."},
+      {ref:"Colossians 3:15", text:"And let the peace of God rule in your hearts."},
+      {ref:"Numbers 6:24-26", text:"The LORD bless thee, and keep thee... and give thee peace."},
+      {ref:"Psalm 4:8", text:"I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety."},
+      {ref:"John 16:33", text:"These things I have spoken unto you, that in me ye might have peace."},
+      {ref:"Romans 15:13", text:"Now the God of hope fill you with all joy and peace in believing."},
+      {ref:"2 Thessalonians 3:16", text:"Now the Lord of peace himself give you peace always by all means."}
+    ]},
+  "Anxiety":{reflection:"Anxious thoughts race ahead into tomorrows that haven't happened yet. Scripture keeps gently pulling you back to today.",
+    verses:[
+      {ref:"Philippians 4:6-7", text:"Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God."},
+      {ref:"1 Peter 5:7", text:"Casting all your care upon him; for he careth for you."},
+      {ref:"Matthew 6:34", text:"Take therefore no thought for the morrow... sufficient unto the day is the evil thereof."},
+      {ref:"Psalm 94:19", text:"In the multitude of my thoughts within me thy comforts delight my soul."},
+      {ref:"Proverbs 12:25", text:"Heaviness in the heart of man maketh it stoop: but a good word maketh it glad."},
+      {ref:"Isaiah 41:10", text:"Fear thou not; for I am with thee: be not dismayed; for I am thy God."},
+      {ref:"John 14:1", text:"Let not your heart be troubled: ye believe in God, believe also in me."},
+      {ref:"Psalm 55:22", text:"Cast thy burden upon the LORD, and he shall sustain thee."},
+      {ref:"Matthew 11:28", text:"Come unto me, all ye that labour and are heavy laden, and I will give you rest."},
+      {ref:"Psalm 34:4", text:"I sought the LORD, and he heard me, and delivered me from all my fears."}
+    ]},
+  "Healing":{reflection:"Healing in Scripture is rarely instant magic — it's often described as a restoring, a binding up, a slow and faithful work.",
+    verses:[
+      {ref:"Jeremiah 30:17", text:"For I will restore health unto thee, and I will heal thee of thy wounds, saith the LORD."},
+      {ref:"Psalm 147:3", text:"He healeth the broken in heart, and bindeth up their wounds."},
+      {ref:"Exodus 15:26", text:"I am the LORD that healeth thee."},
+      {ref:"Isaiah 53:5", text:"...with his stripes we are healed."},
+      {ref:"James 5:15", text:"And the prayer of faith shall save the sick, and the Lord shall raise him up."},
+      {ref:"Psalm 103:2-3", text:"Bless the LORD, O my soul... who healeth all thy diseases."},
+      {ref:"3 John 1:2", text:"I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth."},
+      {ref:"Psalm 30:2", text:"O LORD my God, I cried unto thee, and thou hast healed me."},
+      {ref:"Malachi 4:2", text:"...the Sun of righteousness arise with healing in his wings."},
+      {ref:"Matthew 9:22", text:"...thy faith hath made thee whole."}
+    ]},
+  "Forgiveness":{reflection:"Forgiveness is rarely a single moment — it's often a decision you make again and again until it finally feels true.",
+    verses:[
+      {ref:"1 John 1:9", text:"If we confess our sins, he is faithful and just to forgive us our sins."},
+      {ref:"Ephesians 4:32", text:"Be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you."},
+      {ref:"Colossians 3:13", text:"Forbearing one another, and forgiving one another... even as Christ forgave you."},
+      {ref:"Matthew 6:14", text:"For if ye forgive men their trespasses, your heavenly Father will also forgive you."},
+      {ref:"Psalm 103:12", text:"As far as the east is from the west, so far hath he removed our transgressions from us."},
+      {ref:"Isaiah 1:18", text:"...though your sins be as scarlet, they shall be as white as snow."},
+      {ref:"Luke 6:37", text:"...forgive, and ye shall be forgiven."},
+      {ref:"Micah 7:18-19", text:"He retaineth not his anger for ever, because he delighteth in mercy."},
+      {ref:"Mark 11:25", text:"And when ye stand praying, forgive, if ye have ought against any."},
+      {ref:"Acts 3:19", text:"Repent ye therefore, and be converted, that your sins may be blotted out."}
+    ]},
+  "Strength":{reflection:"Biblical strength is rarely self-generated — it's described again and again as something received, renewed, borrowed from a source bigger than you.",
+    verses:[
+      {ref:"Philippians 4:13", text:"I can do all things through Christ which strengtheneth me."},
+      {ref:"Isaiah 40:31", text:"They that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles."},
+      {ref:"Psalm 46:1", text:"God is our refuge and strength, a very present help in trouble."},
+      {ref:"2 Corinthians 12:9", text:"My strength is made perfect in weakness."},
+      {ref:"Nehemiah 8:10", text:"...the joy of the LORD is your strength."},
+      {ref:"Deuteronomy 31:6", text:"Be strong and of a good courage, fear not... for the LORD thy God, he it is that doth go with thee."},
+      {ref:"Psalm 28:7", text:"The LORD is my strength and my shield; my heart trusted in him, and I am helped."},
+      {ref:"Habakkuk 3:19", text:"The LORD God is my strength, and he will make my feet like hinds' feet."},
+      {ref:"Ephesians 6:10", text:"Be strong in the Lord, and in the power of his might."},
+      {ref:"1 Chronicles 16:11", text:"Seek the LORD and his strength, seek his face continually."}
+    ]},
+  "Faith":{reflection:"Faith isn't the absence of questions — it's choosing to keep walking toward God even while some things stay unresolved.",
+    verses:[
+      {ref:"Hebrews 11:1", text:"Now faith is the substance of things hoped for, the evidence of things not seen."},
+      {ref:"Romans 10:17", text:"So then faith cometh by hearing, and hearing by the word of God."},
+      {ref:"2 Corinthians 5:7", text:"For we walk by faith, not by sight."},
+      {ref:"James 1:6", text:"But let him ask in faith, nothing wavering."},
+      {ref:"Matthew 17:20", text:"...if ye have faith as a grain of mustard seed... nothing shall be impossible unto you."},
+      {ref:"Proverbs 3:5-6", text:"Trust in the LORD with all thine heart; and lean not unto thine own understanding."},
+      {ref:"Romans 1:17", text:"The just shall live by faith."},
+      {ref:"1 Peter 1:7", text:"...the trial of your faith... might be found unto praise and honour and glory."},
+      {ref:"Galatians 2:20", text:"...the life which I now live in the flesh I live by the faith of the Son of God."},
+      {ref:"Mark 11:24", text:"What things soever ye desire, when ye pray, believe that ye receive them."}
+    ]},
+  "Hope":{reflection:"Hope doesn't ask you to pretend things are fine. It simply insists the story isn't over yet.",
+    verses:[
+      {ref:"Jeremiah 29:11", text:"For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil."},
+      {ref:"Romans 8:28", text:"And we know that all things work together for good to them that love God."},
+      {ref:"Psalm 42:11", text:"Why art thou cast down, O my soul?... hope thou in God: for I shall yet praise him."},
+      {ref:"Lamentations 3:22-23", text:"His compassions fail not. They are new every morning: great is thy faithfulness."},
+      {ref:"Romans 5:5", text:"And hope maketh not ashamed; because the love of God is shed abroad in our hearts."},
+      {ref:"Hebrews 6:19", text:"Which hope we have as an anchor of the soul, both sure and stedfast."},
+      {ref:"Psalm 71:14", text:"But I will hope continually, and will yet praise thee more and more."},
+      {ref:"1 Peter 1:3", text:"...begotten us again unto a lively hope by the resurrection of Jesus Christ."},
+      {ref:"Romans 15:13", text:"Now the God of hope fill you with all joy and peace in believing."},
+      {ref:"Psalm 130:5", text:"I wait for the LORD, my soul doth wait, and in his word do I hope."}
+    ]},
+  "Guidance":{reflection:"Guidance in Scripture is less about a map of the whole journey and more about light for the very next step.",
+    verses:[
+      {ref:"Proverbs 3:5-6", text:"Trust in the LORD with all thine heart... in all thy ways acknowledge him, and he shall direct thy paths."},
+      {ref:"Psalm 32:8", text:"I will instruct thee and teach thee in the way which thou shalt go."},
+      {ref:"Psalm 119:105", text:"Thy word is a lamp unto my feet, and a light unto my path."},
+      {ref:"Isaiah 30:21", text:"Thine ears shall hear a word behind thee, saying, This is the way, walk ye in it."},
+      {ref:"James 1:5", text:"If any of you lack wisdom, let him ask of God... and it shall be given him."},
+      {ref:"Psalm 25:4-5", text:"Shew me thy ways, O LORD; teach me thy paths."},
+      {ref:"Proverbs 16:9", text:"A man's heart deviseth his way: but the LORD directeth his steps."},
+      {ref:"John 16:13", text:"When he, the Spirit of truth, is come, he will guide you into all truth."},
+      {ref:"Psalm 37:23", text:"The steps of a good man are ordered by the LORD."},
+      {ref:"Isaiah 58:11", text:"And the LORD shall guide thee continually."}
+    ]},
+  "Fear":{reflection:"Fear tells convincing stories about what might happen. Scripture doesn't promise nothing bad will ever happen — it promises you won't face it alone.",
+    verses:[
+      {ref:"2 Timothy 1:7", text:"For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."},
+      {ref:"Isaiah 41:10", text:"Fear thou not; for I am with thee: be not dismayed; for I am thy God."},
+      {ref:"Psalm 27:1", text:"The LORD is my light and my salvation; whom shall I fear?"},
+      {ref:"Psalm 56:3", text:"What time I am afraid, I will trust in thee."},
+      {ref:"Joshua 1:9", text:"Be strong and of a good courage; be not afraid, neither be thou dismayed."},
+      {ref:"1 John 4:18", text:"There is no fear in love; but perfect love casteth out fear."},
+      {ref:"Psalm 23:4", text:"Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me."},
+      {ref:"Deuteronomy 31:6", text:"Be strong and of a good courage, fear not... for the LORD thy God, he it is that doth go with thee."},
+      {ref:"Isaiah 43:1", text:"Fear not: for I have redeemed thee, I have called thee by thy name; thou art mine."},
+      {ref:"Psalm 91:5", text:"Thou shalt not be afraid for the terror by night; nor for the arrow that flieth by day."}
+    ]},
+  "Rest":{reflection:"Rest, in Scripture, is treated as holy — not a reward you earn after finishing, but a rhythm built into how you were made.",
+    verses:[
+      {ref:"Matthew 11:28-29", text:"Come unto me, all ye that labour and are heavy laden, and I will give you rest."},
+      {ref:"Psalm 23:1-2", text:"The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures."},
+      {ref:"Exodus 33:14", text:"My presence shall go with thee, and I will give thee rest."},
+      {ref:"Psalm 62:1", text:"Truly my soul waiteth upon God: from him cometh my salvation."},
+      {ref:"Hebrews 4:9-10", text:"There remaineth therefore a rest to the people of God."},
+      {ref:"Mark 6:31", text:"Come ye yourselves apart into a desert place, and rest a while."},
+      {ref:"Psalm 46:10", text:"Be still, and know that I am God."},
+      {ref:"Isaiah 30:15", text:"In returning and rest shall ye be saved; in quietness and in confidence shall be your strength."},
+      {ref:"Jeremiah 6:16", text:"...ye shall find rest for your souls."},
+      {ref:"Psalm 116:7", text:"Return unto thy rest, O my soul; for the LORD hath dealt bountifully with thee."}
+    ]}
+};
+
+const topicGrid = document.getElementById('topicGrid');
+Object.keys(TOPICS).forEach(name=>{
+  const tile = document.createElement('button');
+  tile.className = 'topic-tile';
+  tile.innerHTML = `<div class="t-name">${name}</div>`;
+  tile.addEventListener('click', ()=> showTopic(name));
+  topicGrid.appendChild(tile);
+});
+
+const PRO_INSIGHTS = {
+  "Peace":"This week, pick one recurring worry and, each time it surfaces, say Philippians 4:6-7 out loud instead of thinking it silently. Speaking it interrupts the spiral in a way just thinking it often doesn't.",
+  "Anxiety":"Try writing tomorrow's worries on paper tonight, then closing the notebook. Matthew 6:34 isn't asking you to stop caring — just to stop carrying it before its time.",
+  "Healing":"Healing is rarely linear. Keep a short weekly note of one small sign of progress, even a tiny one — it becomes evidence later, on the days it's hard to believe anything is changing.",
+  "Forgiveness":"Forgiveness and reconciliation aren't the same thing — you can release the debt in your own heart before any relationship is repaired, or even if it never is.",
+  "Strength":"Notice where your strength usually runs out — end of day, certain people, certain tasks — and put one of these verses somewhere you'll see it right before that moment.",
+  "Faith":"Faith often grows retroactively — looking back at a past hard season and seeing, now, how you were carried through it. Try writing down one of those seasons this week.",
+  "Hope":"Hope needs an object, not just a feeling. Instead of 'I hope things get better,' try naming specifically what you're hoping God will do — it sharpens the prayer.",
+  "Guidance":"When a decision feels foggy, Psalm 119:105 describes a lamp for the next step, not a floodlight for the whole road. You usually only need to see one step, not ten.",
+  "Fear":"Fear tends to grow in the abstract and shrink when named specifically. Try finishing the sentence 'I'm afraid that...' honestly, on paper, before praying it.",
+  "Rest":"Rest is a rhythm, not a reward for finishing everything. Try scheduling it before you're depleted this week, rather than waiting until you have nothing left."
+};
+
+function showTopic(name){
+  const data = TOPICS[name];
+  document.getElementById('topicGrid').style.display = 'none';
+  const detail = document.getElementById('topicDetail');
+  detail.style.display = 'block';
+  const insight = PRO_INSIGHTS[name] || "";
+  detail.innerHTML = `
+    <button class="back-link" id="backToTopics">&larr; All topics</button>
+    <h1 class="display" style="font-size:30px;margin-bottom:10px;">${name}</h1>
+    <p style="color:var(--ink-soft);margin-bottom:26px;">${data.reflection}</p>
+    <div class="verse-list">
+      ${data.verses.map(v=>`
+        <div class="verse-card">
+          <div class="ref">${v.ref}</div>
+          <div class="text">"${v.text}"</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="pro-insight pro-only ${proUnlocked ? 'show' : ''}">
+      <div class="pro-label">✦ Pro Insight — living it out</div>
+      <p>${insight}</p>
+    </div>
+  `;
+  document.getElementById('backToTopics').addEventListener('click', ()=>{
+    detail.style.display = 'none';
+    document.getElementById('topicGrid').style.display = 'grid';
+  });
+  detail.scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------------------------------------------------------------------
+   DAILY ENCOURAGEMENT
+--------------------------------------------------------------------- */
+const DAILY_POOL = [
+  {ref:"Lamentations 3:22-23", text:"His compassions fail not. They are new every morning: great is thy faithfulness.", reflection:"Whatever yesterday looked like, today is a fresh mercy — not a continuation of your worst moment."},
+  {ref:"Psalm 46:10", text:"Be still, and know that I am God.", reflection:"You don't have to solve everything in this moment. Stillness itself can be an act of trust."},
+  {ref:"Philippians 4:13", text:"I can do all things through Christ which strengtheneth me.", reflection:"Whatever today asks of you, you're not walking into it on your own strength alone."},
+  {ref:"Psalm 23:1", text:"The LORD is my shepherd; I shall not want.", reflection:"A shepherd doesn't just guide from a distance — he stays close, especially through the hard terrain."},
+  {ref:"Joshua 1:9", text:"Be strong and of a good courage; be not afraid... for the LORD thy God is with thee.", reflection:"Courage isn't the absence of fear — it's taking the step anyway, with company."},
+  {ref:"Romans 8:28", text:"We know that all things work together for good to them that love God.", reflection:"This doesn't mean everything that happens is good — it means nothing is wasted."},
+  {ref:"Matthew 6:34", text:"Sufficient unto the day is the evil thereof.", reflection:"You only have to carry today's weight today. Tomorrow can wait its turn."},
+  {ref:"Isaiah 40:31", text:"They that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles.", reflection:"Waiting isn't wasted time. Something is being renewed in you, even when it's quiet."},
+  {ref:"Psalm 34:18", text:"The LORD is nigh unto them that are of a broken heart.", reflection:"He isn't distant from your pain. He's near, especially there."},
+  {ref:"2 Corinthians 4:16", text:"Though our outward man perish, yet the inward man is renewed day by day.", reflection:"Even on the hard days, something in you is quietly being made new."},
+  {ref:"Psalm 118:24", text:"This is the day which the LORD hath made; we will rejoice and be glad in it.", reflection:"Even an ordinary Tuesday can hold a small reason for gladness, if you look for it."},
+  {ref:"1 Peter 5:7", text:"Casting all your care upon him; for he careth for you.", reflection:"You're allowed to hand this over. It was never meant to be carried alone."},
+  {ref:"Nehemiah 8:10", text:"The joy of the LORD is your strength.", reflection:"Joy isn't shallow or naive here — it's described as a source of real strength."},
+  {ref:"Psalm 27:1", text:"The LORD is my light and my salvation; whom shall I fear?", reflection:"Whatever feels dark right now, it isn't the only light in the room."},
+  {ref:"Galatians 6:9", text:"Let us not be weary in well doing: for in due season we shall reap, if we faint not.", reflection:"Slow progress is still progress. The harvest comes in its season, not on your deadline."}
+];
+
+function dayOfYear(d){
+  const start = new Date(d.getFullYear(),0,0);
+  const diff = d - start;
+  return Math.floor(diff / 86400000);
+}
+
+let bookmarks = [];
+
+function renderDaily(){
+  const idx = dayOfYear(new Date()) % DAILY_POOL.length;
+  const entry = DAILY_POOL[idx];
+  const card = document.getElementById('dailyCard');
+  const dateStr = new Date().toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric'});
+  card.innerHTML = `
+    <div class="date">${dateStr}</div>
+    <div class="verse-text">"${entry.text}"</div>
+    <div class="ref">${entry.ref}</div>
+    <p class="reflection">${entry.reflection}</p>
+    <div class="daily-actions">
+      <button class="btn" id="bookmarkBtn">Bookmark this verse</button>
+    </div>
+  `;
+  document.getElementById('bookmarkBtn').addEventListener('click', ()=>{
+    if(!bookmarks.find(b=>b.ref===entry.ref)){
+      bookmarks.push(entry);
+      renderBookmarks();
+    }
+  });
+}
+
+function renderBookmarks(){
+  const list = document.getElementById('bookmarkList');
+  if(bookmarks.length===0){
+    list.innerHTML = `<p class="empty">Nothing bookmarked yet. Verses you save will appear here for this session.</p>`;
+    return;
+  }
+  list.innerHTML = bookmarks.map((b,i)=>`
+    <div class="bm-item">
+      <span><strong>${b.ref}</strong> — "${b.text}"</span>
+      <button data-i="${i}" class="rmBookmark">Remove</button>
+    </div>
+  `).join('');
+  document.querySelectorAll('.rmBookmark').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      bookmarks.splice(parseInt(e.target.dataset.i),1);
+      renderBookmarks();
+    });
+  });
+}
+
+/* ---------------------------------------------------------------------
+   30-DAY DEVOTIONAL
+--------------------------------------------------------------------- */
+const DEVOTIONAL = [
+  {title:"A Quiet Beginning", ref:"Psalm 46:10", verse:"Be still, and know that I am God.",
+   reflection:"Every journey needs a starting point of stillness. Before you try to fix, plan, or figure anything out, this day just asks you to stop and notice you're not alone in it.",
+   prayer:"God, before I do anything else today, help me be still enough to know You're here.", challenge:"Sit in silence for two full minutes before checking your phone."},
+  {title:"Casting Your Cares", ref:"1 Peter 5:7", verse:"Casting all your care upon him; for he careth for you.",
+   reflection:"There's a specific instruction here: cast it, don't just carry it quietly. Whatever's weighing on you was never meant to stay only in your hands.",
+   prayer:"Lord, I hand You what I've been holding onto too tightly. Thank You for caring about the details."},
+  {title:"The God Who Sees You", ref:"Genesis 16:13", verse:"Thou God seest me.",
+   reflection:"Hagar, alone and afraid in the wilderness, gave God this name after He found her there. If you feel unseen today, this is an old and steady truth: you are not invisible.",
+   prayer:"You see me even in the places I feel forgotten. Thank You for that."},
+  {title:"When Morning Feels Heavy", ref:"Lamentations 3:22-23", verse:"They are new every morning: great is thy faithfulness.",
+   reflection:"Some mornings arrive already tired. This verse doesn't ask you to feel refreshed — it just reminds you that mercy doesn't run out overnight.",
+   prayer:"Even on heavy mornings, thank You for mercy that doesn't depend on how I feel.", challenge:"Name one small mercy from this morning, out loud."},
+  {title:"Held in the Storm", ref:"Matthew 8:26", verse:"Why are ye fearful, O ye of little faith? Then he arose, and rebuked the winds and the sea; and there was a great calm.",
+   reflection:"The disciples were in real danger, and Jesus was asleep in the same boat. Sometimes peace doesn't come from the storm stopping — it comes from realizing who's in the boat with you.",
+   prayer:"Speak peace over whatever storm I'm in today, Lord — even if the wind doesn't stop."},
+  {title:"Small Faith, Full Strength", ref:"Matthew 17:20", verse:"If ye have faith as a grain of mustard seed... nothing shall be impossible unto you.",
+   reflection:"You don't need a mountain of certainty to move a mountain of a problem. A small, honest faith is enough of a starting point.",
+   prayer:"My faith feels small today, God. Thank You that small is still enough."},
+  {title:"Peace in Chaos", ref:"John 16:33", verse:"These things I have spoken unto you, that in me ye might have peace. In the world ye shall have tribulation: but be of good cheer; I have overcome the world.",
+   reflection:"Jesus doesn't promise a chaos-free life — He promises peace inside the chaos, because the chaos itself has already been overcome. That's a very different kind of peace than the world offers.",
+   prayer:"In the middle of everything that feels out of control, remind me that You've already overcome it.", challenge:"Write down one thing that feels chaotic right now, and hand it over in prayer."},
+  {title:"The Weight You Weren't Meant to Carry", ref:"Matthew 11:28", verse:"Come unto me, all ye that labour and are heavy laden, and I will give you rest.",
+   reflection:"This is an open invitation, not a reward for people who've already got it together. Weariness itself is the qualification to come.",
+   prayer:"I'm tired, Lord. I'm bringing that tiredness to You instead of hiding it."},
+  {title:"Still Waters", ref:"Psalm 23:2", verse:"He maketh me to lie down in green pastures: he leadeth me beside the still waters.",
+   reflection:"Notice the shepherd leads to rest — the sheep doesn't demand it. Sometimes the most faithful thing you can do is let yourself be led somewhere quieter.",
+   prayer:"Lead me to stillness today, even if I wouldn't have chosen it myself."},
+  {title:"When Words Run Out", ref:"Romans 8:26", verse:"The Spirit itself maketh intercession for us with groanings which cannot be uttered.",
+   reflection:"Some days you don't have the words to pray. This verse says that's alright — the groaning itself is understood.",
+   prayer:"I don't know what to say today. Thank You for meeting me in that."},
+  {title:"Anchored Hope", ref:"Hebrews 6:19", verse:"Which hope we have as an anchor of the soul, both sure and stedfast.",
+   reflection:"An anchor doesn't stop the waves — it keeps the boat from drifting away while they pass. That's what hope does for a soul in rough water.",
+   prayer:"Let hope anchor me today, even while the waves keep coming."},
+  {title:"The Long Obedience", ref:"Galatians 6:9", verse:"Let us not be weary in well doing: for in due season we shall reap, if we faint not.",
+   reflection:"Faithfulness often looks unremarkable day to day. The harvest isn't always visible yet — but the verse promises it's coming, in its season.",
+   prayer:"Give me strength to keep going, even when I can't see the results yet."},
+  {title:"Enough for Today", ref:"Matthew 6:34", verse:"Sufficient unto the day is the evil thereof.",
+   reflection:"You're only asked to carry today. Tomorrow's worries can wait for tomorrow's grace.",
+   prayer:"Help me stay in today, Lord, instead of borrowing tomorrow's troubles.", challenge:"Notice a worry about the future and gently set it down for now."},
+  {title:"Forgiving What Still Hurts", ref:"Ephesians 4:32", verse:"Be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you.",
+   reflection:"Forgiveness doesn't mean the hurt didn't happen. It means choosing not to let it be the last word.",
+   prayer:"Soften my heart toward the person I'm still holding something against."},
+  {title:"A Table in the Wilderness", ref:"Psalm 23:5", verse:"Thou preparest a table before me in the presence of mine enemies.",
+   reflection:"God doesn't always remove the difficulty before providing for you — sometimes He provides right in the middle of it.",
+   prayer:"Thank You for providing for me even when the circumstances haven't changed yet."},
+  {title:"The Shepherd Who Stays", ref:"Psalm 23:4", verse:"Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me.",
+   reflection:"Notice it says walk through, not around. The valley is real, but it's not the final destination — and you're not walking it alone.",
+   prayer:"Walk with me through whatever valley I'm in right now."},
+  {title:"Unseen Battles", ref:"Ephesians 6:12", verse:"For we wrestle not against flesh and blood, but against principalities, against powers.",
+   reflection:"Some of what you're fighting isn't visible to anyone else. That doesn't make it less real, or you less equipped to face it.",
+   prayer:"Strengthen me for the battles no one else can see."},
+  {title:"Grace for the Ordinary", ref:"2 Corinthians 12:9", verse:"My grace is sufficient for thee: for my strength is made perfect in weakness.",
+   reflection:"You don't have to hide your weak places to be useful or loved. Grace tends to show up most clearly exactly there.",
+   prayer:"Meet me in my weakness today instead of waiting for me to be strong."},
+  {title:"When You Feel Forgotten", ref:"Isaiah 49:15-16", verse:"Can a woman forget her sucking child?... I have graven thee upon the palms of my hands.",
+   reflection:"This is one of the most tender images in Scripture — your name written on God's own hands. Forgotten was never the plan.",
+   prayer:"When I feel forgotten, remind me I'm carved into Your hands."},
+  {title:"The Slow Work of Healing", ref:"Jeremiah 30:17", verse:"For I will restore health unto thee, and I will heal thee of thy wounds, saith the LORD.",
+   reflection:"Healing is described as restoration, not instant erasure. It's alright if it's taking longer than you hoped.",
+   prayer:"Continue Your healing work in me, even on the days I can't feel it happening."},
+  {title:"Courage for the Next Step", ref:"Joshua 1:9", verse:"Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee.",
+   reflection:"You don't need courage for the whole journey today — just the next step. That's usually all that's actually being asked of you.",
+   prayer:"Give me courage for just the next step, Lord.", challenge:"Name the one small next step in front of you today."},
+  {title:"Rest Is Not Weakness", ref:"Exodus 33:14", verse:"My presence shall go with thee, and I will give thee rest.",
+   reflection:"Rest is paired here with God's presence, not with laziness. Resting can be an act of trusting He's got what you're stepping away from.",
+   prayer:"Help me rest without guilt today, trusting You with what I set down."},
+  {title:"New Every Morning", ref:"Psalm 30:5", verse:"Weeping may endure for a night, but joy cometh in the morning.",
+   reflection:"This doesn't dismiss the weeping — it names it honestly. It just also promises the night isn't permanent.",
+   prayer:"Thank You that whatever night I'm in isn't the whole story."},
+  {title:"The God of the Small Things", ref:"Zechariah 4:10", verse:"Who hath despised the day of small things?",
+   reflection:"Small, quiet progress is still progress worth noticing. You don't need a dramatic breakthrough for today to count.",
+   prayer:"Help me see and value the small things You're doing in my life today."},
+  {title:"Letting Go of Control", ref:"Proverbs 3:5-6", verse:"Trust in the LORD with all thine heart; and lean not unto thine own understanding.",
+   reflection:"Some days the hardest thing isn't the circumstance — it's releasing your grip on how you think it should go.",
+   prayer:"I'm loosening my grip today, Lord, and trusting Your understanding over mine."},
+  {title:"A Peace That Doesn't Depend on Circumstances", ref:"Philippians 4:11-12", verse:"I have learned, in whatsoever state I am, therewith to be content.",
+   reflection:"Contentment here is described as learned, not natural — a skill built over time, not a personality trait you either have or don't.",
+   prayer:"Teach me contentment, one day and one circumstance at a time."},
+  {title:"Carrying Each Other", ref:"Galatians 6:2", verse:"Bear ye one another's burdens.",
+   reflection:"You weren't meant to carry everything alone, and you weren't meant to let others carry everything alone either. It goes both ways.",
+   prayer:"Show me someone I can help carry something for today — and help me let others help me too."},
+  {title:"The Light That Doesn't Go Out", ref:"John 1:5", verse:"And the light shineth in darkness; and the darkness comprehended it not.",
+   reflection:"Darkness doesn't overpower light — it simply can't. Whatever feels dark around you right now hasn't won.",
+   prayer:"Be the light I can't lose sight of today, even in a hard season."},
+  {title:"Gratitude in the Waiting", ref:"1 Thessalonians 5:18", verse:"In every thing give thanks: for this is the will of God in Christ Jesus concerning you.",
+   reflection:"Gratitude in waiting isn't pretending the wait is easy — it's noticing what's still good while you wait.",
+   prayer:"Give me eyes to see something to be thankful for, even in this waiting season.", challenge:"Write down three small things you're grateful for right now."},
+  {title:"Sent Out in Peace", ref:"Numbers 6:24-26", verse:"The LORD bless thee, and keep thee: the LORD make his face shine upon thee... and give thee peace.",
+   reflection:"This ancient blessing was meant to be carried out into ordinary life, not just spoken and forgotten. Let it go with you from here.",
+   prayer:"Send me out from these thirty days carrying Your peace into whatever comes next."}
+];
+
+const devoGrid = document.getElementById('devoGrid');
+const todayIdx = dayOfYear(new Date()) % 30;
+let devoCompleted = new Set();
+
+function renderDevoGrid(){
+  devoGrid.innerHTML = '';
+  DEVOTIONAL.forEach((d,i)=>{
+    const tile = document.createElement('button');
+    let cls = 'devo-tile';
+    if(devoCompleted.has(i)) cls += ' done';
+    if(i===todayIdx) cls += ' today';
+    tile.className = cls;
+    tile.innerHTML = `<span class="num">${i+1}</span>${d.title}`;
+    tile.addEventListener('click', ()=> showDevoDay(i));
+    devoGrid.appendChild(tile);
+  });
+}
+
+function showDevoDay(i){
+  const d = DEVOTIONAL[i];
+  devoCompleted.add(i);
+  renderDevoGrid();
+  const detail = document.getElementById('devoDetail');
+  detail.innerHTML = `
+    <div class="day-label">Day ${i+1} of 30</div>
+    <h2>${d.title}</h2>
+    <div class="verse-card">
+      <div class="ref">${d.ref}</div>
+      <div class="text">"${d.verse}"</div>
+    </div>
+    <h4>Reflection</h4>
+    <p>${d.reflection}</p>
+    <h4>Prayer</h4>
+    <p class="prayer">${d.prayer}</p>
+    ${d.challenge ? `<div class="challenge"><strong>Peace Challenge:</strong> ${d.challenge}</div>` : ''}
+    <button class="print-btn pro-only ${proUnlocked ? 'show' : ''}" id="printDevoBtn">🖨 Print this day</button>
+  `;
+  const printBtn = document.getElementById('printDevoBtn');
+  if(printBtn){
+    printBtn.addEventListener('click', ()=>window.print());
+  }
+  detail.scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------------------------------------------------------------------
+   BIBLE READER — live text via bible-api.com (KJV & WEB, public domain,
+   no key required). Other translations require a licensed API key —
+   see CONFIG at the top of this file.
+--------------------------------------------------------------------- */
+const bookSelect = document.getElementById('bookSelect');
+const chapterSelect = document.getElementById('chapterSelect');
+const translationSelect = document.getElementById('translationSelect');
+let currentBookIdx = 42; // John
+let currentChapter = 3;
+
+BOOKS.forEach((b,i)=>{
+  const opt = document.createElement('option');
+  opt.value = i; opt.textContent = b[0];
+  bookSelect.appendChild(opt);
+});
+bookSelect.value = currentBookIdx;
+
+function populateChapters(){
+  chapterSelect.innerHTML = '';
+  const count = BOOKS[currentBookIdx][1];
+  for(let c=1;c<=count;c++){
+    const opt = document.createElement('option');
+    opt.value = c; opt.textContent = "Chapter " + c;
+    chapterSelect.appendChild(opt);
+  }
+  chapterSelect.value = currentChapter;
+}
+populateChapters();
+
+const FREE_TRANSLATIONS = {kjv:'kjv', web:'web'};
+
+async function loadPassage(){
+  const passageEl = document.getElementById('passage');
+  const noteEl = document.getElementById('apiNote');
+  const bookName = BOOKS[currentBookIdx][0];
+  document.getElementById('chapterTitle').textContent = `${bookName} ${currentChapter}`;
+  document.getElementById('prevChapter').disabled = (currentBookIdx===0 && currentChapter===1);
+  document.getElementById('nextChapter').disabled = (currentBookIdx===BOOKS.length-1 && currentChapter===BOOKS[currentBookIdx][1]);
+
+  const translation = translationSelect.value;
+
+  if(FREE_TRANSLATIONS[translation]){
+    passageEl.innerHTML = '<span class="loading">Loading passage…</span>';
+    noteEl.style.display = 'none';
+    try{
+      const ref = encodeURIComponent(`${bookName} ${currentChapter}`);
+      const res = await fetch(`https://bible-api.com/${ref}?translation=${translation}`);
+      const data = await res.json();
+      if(data.verses){
+        passageEl.innerHTML = data.verses.map(v=>
+          `<p><span class="vnum">${v.verse}</span>${v.text.trim()}</p>`
+        ).join('');
+        document.getElementById('attribution').textContent =
+          translation === 'kjv' ? 'King James Version (public domain)' : 'World English Bible (public domain)';
+      } else {
+        passageEl.innerHTML = `<p>Couldn't load this passage right now. Try another chapter or check your connection.</p>`;
+      }
+    }catch(e){
+      passageEl.innerHTML = `<p>Couldn't reach the Bible text service right now. Please try again in a moment.</p>`;
+    }
+  } else {
+    noteEl.style.display = 'block';
+    document.getElementById('attribution').textContent = '';
+    if(CONFIG.BIBLE_API_KEY && CONFIG.BIBLE_IDS[translation]){
+      passageEl.innerHTML = '<span class="loading">Loading passage…</span>';
+      noteEl.innerHTML = `Fetching ${translationSelect.options[translationSelect.selectedIndex].text} via your connected API key…`;
+      // Placeholder for a real api.bible integration — endpoint/bibleId mapping
+      // must be completed with your specific api.bible bookId format.
+      passageEl.innerHTML = `<p>Live ${translationSelect.options[translationSelect.selectedIndex].text} text would load here once the api.bible book/chapter ID mapping is completed in the code.</p>`;
+    } else {
+      passageEl.innerHTML = `<p style="color:var(--ink-soft);">This translation isn't connected yet.</p>`;
+      noteEl.innerHTML = `<strong>${translationSelect.options[translationSelect.selectedIndex].text}</strong> is a copyrighted translation and needs a licensed Bible API (such as <a href="https://scripture.api.bible" target="_blank" rel="noopener">api.bible</a>) to display legally. Add your API key in the CONFIG section near the top of this file's code. KJV and WEB work right now with no key, since they're public domain.`;
+    }
+  }
+}
+
+bookSelect.addEventListener('change', ()=>{
+  currentBookIdx = parseInt(bookSelect.value);
+  currentChapter = 1;
+  populateChapters();
+  loadPassage();
+});
+chapterSelect.addEventListener('change', ()=>{
+  currentChapter = parseInt(chapterSelect.value);
+  loadPassage();
+});
+translationSelect.addEventListener('change', loadPassage);
+
+document.getElementById('prevChapter').addEventListener('click', ()=>{
+  if(currentChapter>1){ currentChapter--; }
+  else if(currentBookIdx>0){ currentBookIdx--; currentChapter = BOOKS[currentBookIdx][1]; }
+  bookSelect.value = currentBookIdx;
+  populateChapters();
+  loadPassage();
+});
+document.getElementById('nextChapter').addEventListener('click', ()=>{
+  const maxCh = BOOKS[currentBookIdx][1];
+  if(currentChapter<maxCh){ currentChapter++; }
+  else if(currentBookIdx<BOOKS.length-1){ currentBookIdx++; currentChapter = 1; }
+  bookSelect.value = currentBookIdx;
+  populateChapters();
+  loadPassage();
+});
+
+document.getElementById('gotoBtn').addEventListener('click', ()=>{
+  const raw = document.getElementById('gotoInput').value.trim();
+  if(!raw) return;
+  const m = raw.match(/^([1-3]?\s?[A-Za-z ]+?)\s+(\d+)/);
+  if(!m){ return; }
+  const bookGuess = m[1].trim().toLowerCase();
+  const chapGuess = parseInt(m[2]);
+  const idx = BOOKS.findIndex(b => b[0].toLowerCase() === bookGuess || b[0].toLowerCase().replace(/\s/g,'') === bookGuess.replace(/\s/g,''));
+  if(idx === -1){ document.getElementById('passage').innerHTML = '<p>Book not recognized — try a name like "John" or "1 Corinthians".</p>'; return; }
+  currentBookIdx = idx;
+  currentChapter = Math.min(Math.max(1,chapGuess), BOOKS[idx][1]);
+  bookSelect.value = currentBookIdx;
+  populateChapters();
+  loadPassage();
+});
+
+/* ---------------------------------------------------------------------
+   NAV / VIEW SWITCHING
+--------------------------------------------------------------------- */
+document.getElementById('tabs').addEventListener('click', e=>{
+  if(e.target.tagName !== 'BUTTON') return;
+  const view = e.target.dataset.view;
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* ---------------------------------------------------------------------
+   INIT
+--------------------------------------------------------------------- */
+/* ---------------------------------------------------------------------
+   PRO — paid, code-gated unlock via manual JazzCash/EasyPaisa payment.
+   Update CONFIG.VALID_PRO_CODES each month with the code you hand out
+   to people who've paid. This is an honor-system gate, not an
+   automatically verified payment — see CONFIG notes above.
+--------------------------------------------------------------------- */
+let proUnlocked = false;
+
+function setProUnlocked(state){
+  proUnlocked = state;
+  document.getElementById('proBadge').style.display = state ? 'inline-block' : 'none';
+  const toggle = document.getElementById('proToggle');
+  toggle.textContent = state ? '✓ Pro Active' : 'Upgrade to Pro — $10/mo';
+  toggle.classList.toggle('unlocked', state);
+  document.querySelectorAll('.pro-only').forEach(el=>{
+    if(el.id === 'nightToggle'){
+      el.style.display = state ? 'inline-block' : 'none';
+    } else {
+      el.classList.toggle('show', state);
+    }
+  });
+  document.getElementById('proBanner').style.display = state ? 'block' : 'none';
+}
+
+function openProModal(){
+  document.getElementById('payoutNumber').innerHTML =
+    `EasyPaisa: ${CONFIG.EASYPAISA_NUMBER} &nbsp;·&nbsp; JazzCash: ${CONFIG.JAZZCASH_NUMBER}`;
+  document.getElementById('whatsappNumber').textContent = CONFIG.WHATSAPP_NUMBER;
+  document.getElementById('proCodeError').textContent = '';
+  document.getElementById('proCodeInput').value = '';
+  document.getElementById('proModalOverlay').style.display = 'flex';
+}
+function closeProModal(){
+  document.getElementById('proModalOverlay').style.display = 'none';
+}
+
+document.getElementById('proToggle').addEventListener('click', ()=>{
+  if(proUnlocked){ return; }
+  openProModal();
+});
+document.getElementById('proModalClose').addEventListener('click', closeProModal);
+document.getElementById('proModalOverlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'proModalOverlay') closeProModal();
+});
+document.getElementById('proCodeSubmit').addEventListener('click', ()=>{
+  const entered = document.getElementById('proCodeInput').value.trim().toUpperCase();
+  if(CONFIG.VALID_PRO_CODES.map(c=>c.toUpperCase()).includes(entered)){
+    setProUnlocked(true);
+    closeProModal();
+  } else {
+    document.getElementById('proCodeError').textContent = "That code didn't match. Double-check it, or message us if you're still waiting on one.";
+  }
+});
+document.getElementById('proBannerClose').addEventListener('click', ()=>{
+  document.getElementById('proBanner').style.display = 'none';
+});
+document.getElementById('nightToggle').addEventListener('click', ()=>{
+  document.body.classList.toggle('night');
+  const on = document.body.classList.contains('night');
+  document.getElementById('nightToggle').textContent = on ? '☀️ Day Mode' : '🌙 Night Mode';
+});
+
+renderDaily();
+renderBookmarks();
+renderDevoGrid();
+loadPassage();
+</script>
+</body>
+</html>
